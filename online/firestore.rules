@@ -1,0 +1,48 @@
+rules_version = '2';
+// Who may read and change Crate's online profiles and playlists. Paste into Firebase > Firestore > Rules.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth != null ? request.auth.uid : ''; }
+    function real() { return request.auth != null && request.auth.token.email_verified == true; }
+    function now() { return request.resource.data; }
+    function str(v, n) { return v is string && v.size() <= n; }
+    function words(k) { return k is list && k.size() <= 160 && k.join(' ').size() <= 2600; }
+
+    // One clicked email link makes one profile, once.
+    match /gates/{uid} {
+      allow create: if real() && uid == me() && now().keys().hasOnly(['p']) && now().p is string && now().p.matches('^[A-Za-z0-9_-]{22}$');
+    }
+
+    match /profiles/{p} {
+      function fine() {
+        return now().keys().hasOnly(['owner', 'on', 'name', 'k', 'bio', 'color', 'n', 'at']) && str(now().owner, 128) && now().owner.size() > 10
+          && now().on is bool && str(now().name, 24) && words(now().k) && str(now().bio, 300) && str(now().color, 7) && now().n is int && now().n >= 0 && now().n <= 100 && now().at == request.time;
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 60;
+      allow create: if real() && fine() && !exists(/databases/$(db)/documents/gates/$(request.auth.uid)) && getAfter(/databases/$(db)/documents/gates/$(request.auth.uid)).data.p == p;
+      allow update: if me() == resource.data.owner && now().owner == resource.data.owner && fine() && request.time > resource.data.at + duration.value(3, 's');
+      allow delete: if me() == resource.data.owner;
+    }
+
+    match /playlists/{id} { // the id is the profile, then a number from 0 to 99, so one profile has at most 100
+      function fine() {
+        return now().keys().hasOnly(['owner', 'p', 'by', 'name', 'k', 'about', 'n', 'art', 'z', 'at']) && now().owner == me() && now().p is string && id.matches(now().p + '_[0-9]{1,2}')
+          && str(now().by, 24) && str(now().name, 80) && now().name.size() > 0 && words(now().k) && str(now().about, 300) && now().n is int && now().n > 0 && now().n <= 500
+          && str(now().art, 200) && now().art.matches('(https://([a-z0-9-]+[.])?(ytimg|sndcdn)[.]com/.*)?') && str(now().z, 60100) && now().z.matches('CP1[A-Za-z0-9_-]+') && now().at == request.time;
+      }
+      function mine() { let p = get(/databases/$(db)/documents/profiles/$(now().p)).data; return p.owner == me() && p.on == true; }
+      allow get: if true;
+      allow list: if request.query.limit <= 60;
+      allow create: if me() != '' && fine() && mine();
+      allow update: if me() == resource.data.owner && now().p == resource.data.p && fine() && mine() && request.time > resource.data.at + duration.value(3, 's');
+      allow delete: if me() == resource.data.owner;
+    }
+
+    // Reports can be sent, but only read by the owner of this Firebase project.
+    match /reports/{id} {
+      allow create: if me() != '' && now().keys().hasOnly(['what', 'why', 'at']) && now().what is string && now().what.matches('(profiles|playlists)/[A-Za-z0-9_-]{22,26}')
+        && id == me() + '_' + now().what.split('/')[1] && str(now().why, 300) && now().at == request.time;
+    }
+  }
+}
