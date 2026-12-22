@@ -16,11 +16,24 @@ const DAYS_90 = 90 * 864e5, MAX_BODY = 8e6;
 
 fs.mkdirSync(DIR, { recursive: true });
 const file = n => path.join(DIR, n);
-const read = (n, d) => { try { return JSON.parse(fs.readFileSync(file(n), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return d; throw e; } };
-const write = (n, v) => { fs.writeFileSync(file(n) + '.tmp', JSON.stringify(v)); fs.renameSync(file(n) + '.tmp', file(n)); };
+// A power cut can leave a file half written, so the copy from the save before is always kept next to it
+const kind = v => Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v;
+const parse = (n, d) => { const v = JSON.parse(fs.readFileSync(file(n), 'utf8')); if (kind(v) !== kind(d)) throw new Error('not what Crate saved'); return v; };
+function read(n, d) {
+  try { return parse(n, d); } catch (e) {
+    if (e.code && e.code !== 'ENOENT') throw e; // locked or no permission: the file itself may be fine, so leave it alone
+    if (!e.code) { console.error(n + ' is damaged, using the copy from the save before.'); try { fs.renameSync(file(n), file(n) + '.broken'); } catch {} }
+    let v; try { v = parse(n + '.bak', d); } catch { return d; }
+    try { fs.copyFileSync(file(n) + '.bak', file(n)); } catch {} return v;
+  }
+}
+function write(n, v) {
+  const f = file(n), h = fs.openSync(f + '.tmp', 'w'); try { fs.writeFileSync(h, JSON.stringify(v)); fs.fsyncSync(h); } finally { fs.closeSync(h); } // really on the disk before it replaces the old one
+  try { fs.renameSync(f, f + '.bak'); } catch {} fs.renameSync(f + '.tmp', f);
+}
+const erase = n => { for (const x of ['', '.bak', '.broken', '.tmp']) fs.rmSync(file(n) + x, { force: true }); };
 const users = read('users.json', {}), sessions = read('sessions.json', {});
 const sha = t => crypto.createHash('sha256').update(t).digest('hex');
-const kind = v => Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v;
 const fail = (code, msg) => Object.assign(new Error(msg), { code });
 const publicUser = u => ({ id: u.id, name: u.name, display: u.display, email: u.email || '', bio: u.bio || '', color: u.color || '', pics: u.pics || {}, hide: hideOf(u), net: u.net ? { on: u.net.on, id: u.net.p, late: !!u.net.late } : null });
 
@@ -59,6 +72,9 @@ function goodEmail(v) {
   if (m.length > 254 || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) throw fail(400, 'Enter a full email address, like name@example.com.');
   return m;
 }
+const TAKEN = /^(crate|trycrate|admin|administrator|mod|moderator|staff|owner|official|support|help|system|security|root|null|undefined|everyone)$|crate(app|team|support|admin|staff|official|help|mod)|(admin|support|official)crate/;
+const nameKey = n => n.replace(/[_.-]/g, '').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's'); // cr4te and c.r.a.t.e are still crate
+const NAME = /^(?=.*[a-z0-9].*[a-z0-9])[a-z0-9_.-]{3,24}$/i;
 function startName() { // says nothing about the person, since profiles can be online. They can change it later
   let n; do n = 'listener' + crypto.randomInt(10000, 1000000); while (byName(n)); return n;
 }
@@ -124,7 +140,13 @@ async function cloud(url, b, pass) {
   throw Object.assign(r.status === 404 ? fail(404, 'That was deleted or made private.') : r.status === 429 ? fail(429, 'Lots of people are searching right now. Try again in a while.') : fail(502, "Online profiles aren't working right now. Try again in a moment."), { why, http: r.status });
 }
 const toVal = v => typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v } : Array.isArray(v) ? { arrayValue: { values: v.map(toVal) } } : { integerValue: String(v) };
-const fromDoc = d => { const o = { id: String(d.name).split('/').pop() }; for (const [k, v] of Object.entries(d.fields || {})) o[k] = 'integerValue' in v ? +v.integerValue : v.stringValue ?? v.booleanValue; return o; };
+const fromDoc = d => { const o = { id: String(d.name).split('/').pop() }; for (const [k, v] of Object.entries(d.fields || {})) o[k] = 'integerValue' in v ? +v.integerValue : v.stringValue ?? v.booleanValue; return tame(o); };
+const isName = x => typeof x === 'string' && NAME.test(x), seen_ = (t, n, or = '') => { const x = typeof t === 'string' ? clip(t, n) : ''; return /[\p{L}\p{N}\p{P}\p{S}]/u.test(x) ? x : or; };
+function tame(o) {
+  if ('p' in o) { o.p = typeof o.p === 'string' && PID.test(o.p) ? o.p : ''; o.by = isName(o.by) ? o.by : 'Someone'; o.name = seen_(o.name, 80, 'Untitled playlist'); o.about = seen_(o.about, 300); if (typeof o.z !== 'string') delete o.z; if (!/^https:\/\/([a-z0-9-]+\.)?(ytimg|sndcdn)\.com\//.test(o.art || '')) o.art = ''; }
+  else { o.on = o.on === true && isName(o.name); if (!o.on) o.name = ''; o.bio = seen_(o.bio, 300); if (!/^#[0-9a-f]{6}$/i.test(o.color)) o.color = ''; }
+  o.n = Number.isInteger(o.n) && o.n >= 0 && o.n < 1e6 ? o.n : 0; return o;
+}
 const setDoc = (p, o, at = true) => ({ update: { name: NET_DB + p, fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, toVal(v)])) }, ...(at && { updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }) }), delDoc = p => ({ delete: NET_DB + p });
 const commit = (writes, pass) => cloud(NET_URL + ':commit', { writes }, pass), nobody = () => mail('signUp', { returnSecureToken: true });
 async function passOf(n) { // the short-lived pass that proves a profile is ours
@@ -134,7 +156,9 @@ async function passOf(n) { // the short-lived pass that proves a profile is ours
 }
 
 // Search works on small pieces of a name, so a similar spelling still finds it
-const clip = (t, n) => String(t || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n).replace(/[\ud800-\udbff]$/, '');
+// Letters that hide, flip the text around or pile up on top of each other. Emoji and every normal language are left alone
+const neat = t => String(t ?? '').normalize('NFC').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\u3164\ufeff\uffa0\ufff9-\ufffb]|(?<!\u{1F3F4}[\u{E0020}-\u{E007F}]*)[\u{E0000}-\u{E007F}]/gu, '').replace(/(\p{M}{3})\p{M}+/gu, '$1').trim();
+const clip = (t, n) => neat(t).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n).replace(/[\ud800-\udbff]$/, '');
 const plain = t => String(t || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), cut = (t, a, b) => [...t].slice(a, b).join('');
 const threes = t => { const c = [...t].slice(0, 30), o = []; for (let i = 0; i + 3 <= c.length; i++) o.push('3' + c.slice(i, i + 3).join('')); return [...new Set(o)]; };
 function pieces(name) {
@@ -362,14 +386,15 @@ const ROUTES = {
   async 'POST /api/profile'(req, res, b) {
     const u = who(req), next = {}, pics = {}; // check everything first, then change it all at once
     if ('username' in b) {
-      const d = String(b.username || '').trim(), n = d.toLowerCase(), other = byName(n);
+      const d = typeof b.username === 'string' ? b.username.trim() : '', n = d.toLowerCase(), other = byName(n);
       if (d !== u.display) {
-        if (!/^[a-z0-9_.-]{3,24}$/.test(n)) throw fail(400, 'Usernames are 3 to 24 letters, numbers, dots, dashes or underscores.');
+        if (!NAME.test(n)) throw fail(400, 'Usernames are 3 to 24 letters, numbers, dots, dashes or underscores.');
+        if (TAKEN.test(nameKey(n))) throw fail(400, "That name looks like it's from Crate itself. Pick another one.");
         if (other && other !== u) throw fail(409, 'That username is taken.');
         next.name = n; next.display = d;
       }
     }
-    if ('bio' in b) { const x = String(b.bio || '').trim(); if (x.length > 300) throw fail(400, 'Keep your description under 300 characters.'); next.bio = x; }
+    if ('bio' in b) { if (typeof b.bio !== 'string') throw fail(400, 'Bad request.'); const x = neat(b.bio); if (x.length > 300) throw fail(400, 'Keep your description under 300 characters.'); next.bio = x; }
     if ('color' in b) { if (b.color !== '' && !/^#[0-9a-f]{6}$/i.test(b.color)) throw fail(400, 'Pick a colour.'); next.color = b.color; }
     if ('hide' in b) { next.hide = hideOf(u); for (const k of HIDES) if (typeof (b.hide || {})[k] === 'boolean') next.hide[k] = b.hide[k]; }
     for (const k of PICS) if (k in b) pics[k] = b[k] === '' ? null : readPic(b[k]);
@@ -407,8 +432,8 @@ const ROUTES = {
     if (u.net) { gone.push(u.net); write('gone.json', gone); clearTimeout(timers.get(u.id)); }
     delete users[u.id]; for (const x of Object.values(users)) if (x.follows) x.follows = x.follows.filter(i => i !== u.id);
     for (const k of PICS) fs.rmSync(picFile(u, k), { force: true });
-    write('users.json', users); dropSessions(u.id);
-    fs.rmSync(file(`lib-${u.id}.json`), { force: true }); clearCookie(res); if (u.net) await Promise.race([bury(), new Promise(r => setTimeout(r, 6000))]); return { left: !!u.net && gone.includes(u.net) };
+    write('users.json', users); write('users.json', users); fs.rmSync(file('users.json.broken'), { force: true }); dropSessions(u.id); // saved twice, so the spare copy forgets them too
+    erase(`lib-${u.id}.json`); clearCookie(res); if (u.net) await Promise.race([bury(), new Promise(r => setTimeout(r, 6000))]); return { left: !!u.net && gone.includes(u.net) };
   },
   async 'POST /api/online'(req, res, b) { // show or hide my profile online
     const u = who(req); if (typeof b.on !== 'boolean') throw fail(400, 'Bad request.');
@@ -418,7 +443,7 @@ const ROUTES = {
   },
   async 'GET /api/find'(req) { // people and playlists from everyone who is online
     const q = param(req, 'q').trim().slice(0, 80), t = param(req, 't'), deep = t !== 'all', out = { people: [], lists: [] }; if (!NET_URL) return out;
-    const job = c => once(c + deep + plain(q), 3e5, () => look(c, q, deep)), [a, b] = await Promise.all([t !== 'lists' ? job('profiles') : [], t !== 'people' ? job('playlists') : []]); return { people: a.filter(x => x.on), lists: b };
+    const job = c => once(c + deep + plain(q), 3e5, () => look(c, q, deep)), [a, b] = await Promise.all([t !== 'lists' ? job('profiles') : [], t !== 'people' ? job('playlists') : []]); return { people: a.filter(x => x.on), lists: b.filter(x => x.p) };
   },
   async 'GET /api/person'(req) {
     const p = param(req, 'id'); if (!PID.test(p)) throw fail(404, "That profile doesn't exist."); if (Date.now() < netRest) throw fail(429, 'Lots of people are searching right now. Try again in a while.');
@@ -452,6 +477,11 @@ async function body(req) {
   throw fail(400, 'Bad request.');
 }
 
+let pageHad = 0, pageRules = '';
+function rulesFor(html, at) {
+  if (at !== pageHad) { pageHad = at; pageRules = [...html.toString().replace(/\r\n/g, '\n').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => " 'sha256-" + crypto.createHash('sha256').update(m[1]).digest('base64') + "'").join(''); }
+  return "default-src 'none'; script-src 'self'" + pageRules + " https://www.youtube.com https://w.soundcloud.com; frame-src https://www.youtube.com https://w.soundcloud.com; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; manifest-src 'self'; connect-src 'self' https://soundcloud.com https://www.googleapis.com; base-uri 'none'; form-action 'none'";
+}
 const server = http.createServer(async (req, res) => {
   const p = req.url.split('?')[0], send = (code, v) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(v)); };
   res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('X-Frame-Options', 'SAMEORIGIN'); res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin'); // YouTube's player needs to know which site it's on
@@ -459,9 +489,9 @@ const server = http.createServer(async (req, res) => {
     // Only answer this computer's own pages
     if (!HOSTS.has(req.headers.host)) throw fail(403, 'Forbidden.');
     if (p === '/' && req.method === 'GET') {
-      res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://w.soundcloud.com; frame-src https://www.youtube.com https://w.soundcloud.com; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; manifest-src 'self'; connect-src 'self' https://soundcloud.com https://www.googleapis.com; base-uri 'none'; form-action 'none'");
+      const page = path.join(__dirname, 'crate.html'), html = fs.readFileSync(page); res.setHeader('Content-Security-Policy', rulesFor(html, fs.statSync(page).mtimeMs));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      return res.end(fs.readFileSync(path.join(__dirname, 'crate.html')));
+      return res.end(html);
     }
     if (p === '/thumb' && req.method === 'GET') { // same-site copy of a cover so the app can read its colours
       const id = new URL(req.url, URL_).searchParams.get('id') || '';
