@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crate: free music app for Windows with no ads</title>
+<meta name="description" content="Crate is a free music app for Windows 10 and 11. Play about 36,000 songs, bring your Spotify playlists and pick your own look. No ads, no tracking, no account needed.">
+<link rel="canonical" href="https://trycrate.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="T5xedrFDtWyTdAfjE6N916n6jFaQt6zgo98-gXMQ4Uk">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crate">
+<meta property="og:url" content="https://trycrate.vercel.app/">
+<meta property="og:title" content="Crate: free music app for Windows with no ads">
+<meta property="og:description" content="Crate is a free music app for Windows 10 and 11. Play about 36,000 songs, bring your Spotify playlists and pick your own look. No ads, no tracking, no account needed.">
+<meta property="og:image" content="https://trycrate.vercel.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crate, a free music app for Windows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Crate","alternateName":["Crate Music","Try Crate"],"url":"https://trycrate.vercel.app/"},{"@type":"SoftwareApplication","name":"Crate","description":"Crate is a free music app for Windows 10 and 11. Play about 36,000 songs, bring your Spotify playlists and pick your own look. No ads, no tracking, no account needed.","url":"https://trycrate.vercel.app/","image":"https://trycrate.vercel.app/preview.png","screenshot":"https://trycrate.vercel.app/img/night.webp","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.0","downloadUrl":"https://trycrate.vercel.app/download","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<style>
+:root{--bg:#0b0b0d;--card:#151518;--line:#29292f;--ink:#f4f4f6;--dim:#adadb8;--hot:#ff6a3d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}ul,ol{padding:0;list-style:none}img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:#0b0b0de0;backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;gap:10px;height:68px;font-weight:800;font-size:21px}header svg{width:30px;height:30px}
+nav{margin-left:auto;display:flex;gap:2px}nav a{font-size:15px;font-weight:600;color:var(--dim);text-decoration:none;padding:8px 12px;border-radius:99px}nav a:hover{color:var(--ink);background:var(--card)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--hot) 20%,transparent);color:color-mix(in srgb,var(--hot) 70%,#fff)}
+.hero{text-align:center;padding:64px 0 96px;position:relative}
+.hero:before{content:"";position:absolute;inset:-70px -50vw 20%;z-index:-1;background:radial-gradient(48% 60% at 50% 55%,color-mix(in srgb,var(--hot) 34%,transparent),transparent);transition:background .4s}
+h1{font-size:clamp(44px,7.4vw,86px);line-height:1;letter-spacing:-.04em;font-weight:850;text-wrap:balance}
+.sub{color:var(--dim);font-size:20px;margin:22px auto 30px;max-width:33em;text-wrap:balance}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--hot);color:#120805;font-family:inherit;font-size:18px;font-weight:800;line-height:1.4;padding:16px 28px;border:0;border-radius:99px;text-decoration:none;cursor:pointer;transition:transform .15s,background .3s}.dl:hover{transform:translateY(-2px)}.dl svg{width:22px;height:22px}
+.meta{color:var(--dim);font-size:14px;margin-top:14px}
+.shot{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.stage{display:grid;margin-top:52px;box-shadow:0 50px 120px -40px color-mix(in srgb,var(--hot) 60%,transparent);transition:box-shadow .4s}
+.stage img{grid-area:1/1;opacity:0;transition:opacity .35s}.stage img.on{opacity:1}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.pick button{display:flex;align-items:center;gap:9px;font-family:inherit;font-size:15px;font-weight:600;line-height:1;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:11px 16px;cursor:pointer}.pick button:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}.pick button[aria-pressed=true]{color:var(--ink);border-color:var(--c)}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance}
+.lead{color:var(--dim);font-size:19px;max-width:38em}
+section{margin-bottom:112px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px;margin-top:38px}.feats li{color:var(--dim)}.feats svg{width:30px;height:30px;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}.feats h3{font-size:20px;color:var(--ink);margin:12px 0 4px}
+.side{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center}.side.flip{grid-template-columns:1.5fr 1fr}
+.safe{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:48px}
+.no{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:32px 0}.no li{border-top:3px solid var(--hot);padding-top:14px;color:var(--dim);transition:border-color .3s}.no b{display:block;font-size:19px;margin-bottom:4px;color:var(--ink)}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:17px 0}details p{color:var(--dim);padding:0 0 20px;max-width:44em}
+.dot li{position:relative;padding-left:18px;color:var(--dim);margin-bottom:7px}.dot li:before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--hot)}.dot b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}.two>section{min-width:0}
+.steps{counter-reset:s;margin-top:22px}.steps li{counter-increment:s;position:relative;padding:0 0 20px 48px;color:var(--dim)}.steps b{color:var(--ink)}.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:800;display:grid;place-items:center}
+code{display:block;font:12.5px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
+.vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px}.vh b{font-size:21px}time{color:var(--dim);font-size:14px;font-weight:400}.log .dot{padding-bottom:18px}summary time{margin-left:8px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--dim);font-size:14px}footer a{margin-right:18px}footer p{margin-top:12px}
+@media(max-width:860px){.hero{padding:44px 0 72px}.side,.side.flip,.two{grid-template-columns:1fr;gap:32px}.side.flip .shot{order:1}.feats,.no{grid-template-columns:1fr 1fr}.safe{padding:30px 22px}section{margin-bottom:80px}.two{gap:0}}
+@media(max-width:560px){.feats,.no{grid-template-columns:1fr;gap:26px}nav a{padding:8px}nav a:nth-child(-n+2),header .tag{display:none}.shot{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--hot)"/><path d="M7 9h18v4H7zm2 6h14v4H9zm2 6h10v4H11z" fill="#0b0b0d"/></svg>Crate <span class="tag">Early Beta</span><nav><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#changelog">Changelog</a><a href="https://github.com/TTFabianstenq/crate">GitHub</a></nav></div></header>
+<main class="wrap">
+<section id="shared" class="safe" style="margin:20px 0 0" hidden>
+<h2>Someone sent you a playlist</h2>
+<p class="lead">Open Crate and paste this link into search to play it or save it. Don't have Crate? Download it first, it's free.</p>
+<p style="margin-top:20px"><button class="dl" id="copylink">Copy the link</button></p>
+</section>
+<section class="hero">
+<h1>Your music, minus the ads.</h1>
+<p class="sub">Crate is a free music app for Windows. It doesn't track you, and you don't need an account.</p>
+<a class="dl" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>Download for Windows</a>
+<p class="meta">Version 1.8.0 · Windows 10 and 11 · 101 MB</p>
+<div class="shot stage"><img class="on" src="/img/night.webp" width="1280" height="800" alt="Crate's home page in the Night theme"><img src="/img/moss.webp" width="1280" height="800" alt="Crate's home page in the Moss theme" loading="lazy"><img src="/img/frost.webp" width="1280" height="800" alt="Crate's home page in the Frosted theme" loading="lazy"><img src="/img/arcade.webp" width="1280" height="800" alt="Crate's home page in the Arcade theme" loading="lazy"><img src="/img/cassette.webp" width="1280" height="800" alt="Crate's home page in the Cassette theme" loading="lazy"></div>
+<div class="pick" role="group" aria-label="Try a theme"><button style="--c:#ff6a3d" data-n="night" aria-pressed="true">Night</button><button style="--c:#b8e66b" data-n="moss" aria-pressed="false">Moss</button><button style="--c:#8fd8ff" data-n="frost" aria-pressed="false">Frosted</button><button style="--c:#ff3ddb" data-n="arcade" aria-pressed="false">Arcade</button><button style="--c:#e0713f" data-n="cassette" aria-pressed="false">Cassette</button></div>
+</section>
+
+<section id="features">
+<h2>What you get</h2>
+<ul class="feats">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><h3>Press play</h3>About 36,000 songs are ready to go. For anything else, paste a YouTube or SoundCloud link.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg><h3>Bring your playlists</h3>Import your playlists and liked songs from Spotify.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2C13 17.5 14 16 15.5 16H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M11 7.5h.01M15.5 9h.01"/></svg><h3>Make it yours</h3>Change the colours, layout and font, or grab a ready-made theme.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Stay organised</h3>Sort playlists into folders, search your library and clear out doubles.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11m7 9V4m7 16v-6"/></svg><h3>See your listening</h3>Your history, top songs and streaks, saved on your own PC.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6"/></svg><h3>Share it</h3>Send a playlist as a link, or show friends what you're playing on Discord.</li>
+</ul>
+</section>
+
+<section class="side">
+<div><h2>Your playlists, your way</h2><p class="lead">Build them, pin them, sort them into folders and drag them into any order. It'll feel familiar from the first click.</p></div>
+<div class="shot"><img src="/img/list.webp" width="1280" height="800" alt="A playlist open in Crate" loading="lazy"></div>
+</section>
+<section class="side flip">
+<div class="shot"><img src="/img/themes.webp" width="1280" height="800" alt="Themes in Crate's marketplace" loading="lazy"></div>
+<div><h2>Not a fan of the look? Change it.</h2><p class="lead">Pick a theme in one click, then tweak it until it's yours.</p></div>
+</section>
+
+<section id="privacy" class="safe">
+<h2>Your music stays yours.</h2>
+<p class="lead">Your likes, stats and private playlists are saved on your own PC, and they're never sent to us. If you make an account, your profile and the playlists you make public can go online so other people can find them.</p>
+<ul class="no">
+<li><b>Ad-free</b>Crate has no ads, and there's no paid plan to remove them.</li>
+<li><b>No tracking</b>Crate doesn't track you, build a profile on you or sell anything.</li>
+<li><b>No account needed</b>If you make one, you choose whether people can find you.</li>
+</ul>
+<details><summary>What other companies can see</summary>
+<ul class="dot">
+<li><b>YouTube and SoundCloud</b> play the music, so they see what you play and some of what you search for. Their players can set cookies, and YouTube's can show its own ads.</li>
+<li><b>Google Firebase</b> gets your email address if you make an account, to send the confirmation link. Crate asks it to delete the address once you confirm. It never gets your password.</li>
+<li><b>Online profiles</b> are kept in Google Firestore, in Europe. If "Let anyone on Crate find my profile" is ticked when you sign up, everyone can see your username, description, profile colour and public playlists. It's ticked to start with, and you can untick it or switch it off later. Your email isn't stored with it. What you search for goes there too, to look for matching people and playlists.</li>
+<li><b>Discord</b> gets the song you're playing, only if you turn that on.</li>
+<li><b>Apple</b> supplies the top songs chart and gets a country code.</li>
+<li><b>Vercel</b> hosts this website. Crate asks it every few hours if there's a newer version, and you can turn that off. Nothing about you is sent with it.</li>
+</ul></details>
+</section>
+
+<div class="two">
+<section id="install">
+<h2>Install it</h2>
+<ol class="steps">
+<li>Download <b>Crate Setup.exe</b> and open it.</li>
+<li>If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Crate opens by itself. Pick a song.</li>
+</ol>
+</section>
+<section id="questions">
+<h2>Questions</h2>
+<details><summary>Is Crate really free?</summary><p>Yes. There's no paid plan, and Crate has no ads of its own. Songs play through the official YouTube and SoundCloud players, and YouTube's player can show its own ads.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Install it and press play. An account is only for things like a profile and public playlists that other people can find.</p></details>
+<details><summary>Can I bring my Spotify playlists?</summary><p>Yes. Crate can import your playlists and liked songs. A few songs may need a YouTube or SoundCloud link before they'll play.</p></details>
+<details><summary>Does it work on a phone or a Mac?</summary><p>Not yet. Crate is for Windows 10 and 11.</p></details>
+<details><summary>Why does Windows warn me about it?</summary><p>Crate is new and doesn't have a paid signing certificate yet, so Windows doesn't recognise it. Click More info, then Run anyway.</p></details>
+<details><summary>Can I see the code?</summary><p>Yes, it's public on GitHub so you can check what Crate does. It isn't open source, so please don't reuse it.</p></details>
+<details><summary>How do I check my download?</summary><p>The SHA-256 of Crate Setup.exe is:<code>8B74A60AF5A68E32C898EEA67C74E5EAA9037E145379D3C3D5B81F8D92E93741</code></p></details>
+</section>
+</div>
+
+<section id="changelog" class="log">
+<h2>Changelog</h2>
+<div class="vh"><b>1.8.0</b><span class="tag">Newest</span><time datetime="2026-12">December 2026</time></div>
+<ul class="dot">
+<li>New menus with icons and groups, clearer song rows and a roomier library page</li>
+<li>Put your playlists in folders</li>
+<li>Search and sort your library in the sidebar</li>
+<li>Add songs to several playlists at once</li>
+<li>Clean up finds doubles and songs that can't play in a playlist</li>
+<li>History shows what you played lately</li>
+<li>Stats for this year, plus your listening streak</li>
+<li>YouTube results show up in normal search if you've added a YouTube key</li>
+<li>Shuffle spreads artists out, so you don't get the same one twice in a row unless there's no other choice</li>
+<li>Fixed: imported songs that Crate already had wouldn't play from the playlist</li>
+<li>Fixed: some songs played a behind-the-scenes video or another wrong version</li>
+</ul>
+<details><summary>1.7.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>Find other people and their public playlists in search, even if you don't spell the name exactly right</li>
+<li>Accounts you already have stay private until you switch on "Let anyone on Crate find me" in Edit profile</li>
+<li>Drag playlists, albums and artists in the sidebar to put them in any order</li>
+<li>Crate limits how much space saved covers take up on your PC</li>
+<li>Search finds GTA VI songs by name, plus everything in your playlists and likes</li>
+<li>Share a playlist with a link. Your friend pastes it into search in Crate</li>
+<li>An Update button shows up when there's a new version. You can turn it off</li>
+<li>First time opening Crate? Pick some artists and your home page is built around them</li>
+<li>Press play with nothing picked and Crate starts a mix</li>
+<li>Right-click a playlist in the sidebar for its options</li>
+<li>SoundCloud artists get their top songs right in search</li>
+<li>Cleaner loading screens, popups and playlist covers</li>
+<li>Fixed: typing or pasting right after clicking search could lose what you entered</li>
+</ul></details>
+<details><summary>1.6.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>SoundCloud: paste any song, artist or playlist link into search and it plays</li>
+<li>Search for s0rrow, wifiskeleton, TV Girl and 31 more artists to get their own SoundCloud pages</li>
+<li>Search "gta 6" to get Grand Theft Auto VI: The Album</li>
+<li>New accounts confirm their email before they're made, and so do email changes</li>
+<li>Discord shows a sharper cover, plus a Try Crate button</li>
+<li>Songs with no cover use the picture from their video</li>
+<li>Imported Spotify songs by those SoundCloud artists can play without a key</li>
+<li>Removed: Audius and MusicBrainz, along with the equaliser, crossfade and visualiser, which only worked on Audius songs</li>
+<li>Fixed: double-clicking a button in a popup could send it twice</li>
+</ul></details>
+<details><summary>1.5.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>Select several songs with Ctrl or Shift, then play, queue, like or move them together</li>
+<li>Pin playlists to the top of your library</li>
+<li>Song info: year, genre, how often you've played it, and where it comes from</li>
+<li>Notifications for the next song when Crate is in the background</li>
+<li>Right-click Crate on the taskbar for play/pause, next, previous and the mini player</li>
+<li>Copy a bug report in one click from About Crate</li>
+<li>Fixed: a deleted or private shared playlist now says so, instead of a vague error</li>
+<li>Fixed: messages no longer cover the video in the mini player</li>
+</ul></details>
+<details><summary>1.4.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>Import playlists and liked songs from Spotify</li>
+<li>Link any song from YouTube once, no key needed</li>
+<li>Mini player that stays on top of other windows</li>
+<li>Play, pause, next and previous buttons on the taskbar, plus media keys</li>
+<li>Quick jump with Ctrl + K</li>
+<li>Smart playlists that refresh every day</li>
+<li>Artist search shows artists first while songs are still loading</li>
+</ul></details>
+<details><summary>1.2<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>Song facts from open music databases, plus your own YouTube key if you add one</li>
+<li>Shows what you're listening to on Discord</li>
+</ul></details>
+<details><summary>1.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
+<li>First Windows app, with a one-click installer</li>
+</ul></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/TTFabianstenq/crate">Code on GitHub</a><a href="#privacy">Privacy</a><a href="/download">Download</a><p>Crate is an independent app. It is not made by or connected to Spotify, YouTube, SoundCloud, Discord, Apple or Rockstar Games.</p></div></footer>
+<script>
+const all=[...document.querySelectorAll('.pick button')],pics=[...document.querySelectorAll('.stage img')];
+all.forEach((b,i)=>b.onclick=()=>{document.documentElement.style.setProperty('--hot',b.style.getPropertyValue('--c'));all.forEach(x=>x.setAttribute('aria-pressed',x===b));pics.forEach((p,k)=>p.classList.toggle('on',k===i))});
+const shared=()=>{document.getElementById('shared').hidden=!/^#p=CP1[\w-]{8,}$/.test(location.hash)};
+shared();addEventListener('hashchange',shared);
+document.getElementById('copylink').onclick=e=>{const b=e.currentTarget;navigator.clipboard.writeText(location.href).then(()=>{b.textContent='Copied'},()=>{b.textContent="Couldn't copy. Use the address bar."})};
+</script>
+</body>
+</html>
