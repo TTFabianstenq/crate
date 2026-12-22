@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" type="image/png" sizes="96x96" href="/icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Crate","alternateName":["Crate Music","Try Crate"],"url":"https://trycrate.vercel.app/"},{"@type":"SoftwareApplication","name":"Crate","description":"Crate is a free music app for Windows 10 and 11. Play about 36,000 songs, bring your Spotify playlists and pick your own look. No ads, no tracking, no account needed.","url":"https://trycrate.vercel.app/","image":"https://trycrate.vercel.app/preview.png","screenshot":"https://trycrate.vercel.app/img/night.webp","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.0","downloadUrl":"https://trycrate.vercel.app/download","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Crate","alternateName":["Crate Music","Try Crate"],"url":"https://trycrate.vercel.app/"},{"@type":"SoftwareApplication","name":"Crate","description":"Crate is a free music app for Windows 10 and 11. Play about 36,000 songs, bring your Spotify playlists and pick your own look. No ads, no tracking, no account needed.","url":"https://trycrate.vercel.app/","image":"https://trycrate.vercel.app/preview.png","screenshot":"https://trycrate.vercel.app/img/night.webp","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.1","downloadUrl":"https://trycrate.vercel.app/download","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <style>
 :root{--bg:#0b0b0d;--card:#151518;--line:#29292f;--ink:#f4f4f6;--dim:#adadb8;--hot:#ff6a3d}
 *{box-sizing:border-box;margin:0}
@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--dim);fon
 <h1>Your music, minus the ads.</h1>
 <p class="sub">Crate is a free music app for Windows. It doesn't track you, and you don't need an account.</p>
 <a class="dl" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>Download for Windows</a>
-<p class="meta">Version 1.8.0 · Windows 10 and 11 · 101 MB</p>
+<p class="meta">Version 1.8.1 · Windows 10 and 11 · 101 MB</p>
 <div class="shot stage"><img class="on" src="/img/night.webp" width="1280" height="800" alt="Crate's home page in the Night theme"><img src="/img/moss.webp" width="1280" height="800" alt="Crate's home page in the Moss theme" loading="lazy"><img src="/img/frost.webp" width="1280" height="800" alt="Crate's home page in the Frosted theme" loading="lazy"><img src="/img/arcade.webp" width="1280" height="800" alt="Crate's home page in the Arcade theme" loading="lazy"><img src="/img/cassette.webp" width="1280" height="800" alt="Crate's home page in the Cassette theme" loading="lazy"></div>
 <div class="pick" role="group" aria-label="Try a theme"><button style="--c:#ff6a3d" data-n="night" aria-pressed="true">Night</button><button style="--c:#b8e66b" data-n="moss" aria-pressed="false">Moss</button><button style="--c:#8fd8ff" data-n="frost" aria-pressed="false">Frosted</button><button style="--c:#ff3ddb" data-n="arcade" aria-pressed="false">Arcade</button><button style="--c:#e0713f" data-n="cassette" aria-pressed="false">Cassette</button></div>
 </section>
@@ -137,14 +137,27 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--dim);fon
 <details><summary>Does it work on a phone or a Mac?</summary><p>Not yet. Crate is for Windows 10 and 11.</p></details>
 <details><summary>Why does Windows warn me about it?</summary><p>Crate is new and doesn't have a paid signing certificate yet, so Windows doesn't recognise it. Click More info, then Run anyway.</p></details>
 <details><summary>Can I see the code?</summary><p>Yes, it's public on GitHub so you can check what Crate does. It isn't open source, so please don't reuse it.</p></details>
-<details><summary>How do I check my download?</summary><p>The SHA-256 of Crate Setup.exe is:<code>8B74A60AF5A68E32C898EEA67C74E5EAA9037E145379D3C3D5B81F8D92E93741</code></p></details>
+<details><summary>How do I check my download?</summary><p>The SHA-256 of Crate Setup.exe is:<code>B1374D8AD9BAAC5A8B46E2C9F948FAC6FD76690FAE4FCC085A20BA8AD03EDE15</code></p></details>
 </section>
 </div>
 
 <section id="changelog" class="log">
 <h2>Changelog</h2>
-<div class="vh"><b>1.8.0</b><span class="tag">Newest</span><time datetime="2026-12">December 2026</time></div>
+<div class="vh"><b>1.8.1</b><span class="tag">Newest</span><time datetime="2026-12">December 2026</time></div>
 <ul class="dot">
+<li>Extensions got a big upgrade. There are 14 now instead of 7, and most have their own options</li>
+<li>New: trim a song's intro or ending, set the volume of one song, and jump around with the number keys</li>
+<li>New: a focus timer, a full screen clock when you're away, day and night themes, and no repeats</li>
+<li>Loop a part of a song by dragging two handles on the song bar. Bookmarks show there too</li>
+<li>Songs without a cover, or with one that's still loading, look right</li>
+<li>Smoother animations all over the app</li>
+<li>Home opens fast on slow internet, and Crate tells you when you're offline</li>
+<li>A text size setting, and menus that still fit when text in Windows is set to big</li>
+<li>Stricter usernames: no hidden characters and no pretending to be Crate</li>
+<li>Fixed: skipping ahead while a song was still loading could get ignored</li>
+<li>Fixed: pop-ups could cover the video in a small window</li>
+</ul>
+<details><summary>1.8.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
 <li>New menus with icons and groups, clearer song rows and a roomier library page</li>
 <li>Put your playlists in folders</li>
 <li>Search and sort your library in the sidebar</li>
@@ -156,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--dim);fon
 <li>Shuffle spreads artists out, so you don't get the same one twice in a row unless there's no other choice</li>
 <li>Fixed: imported songs that Crate already had wouldn't play from the playlist</li>
 <li>Fixed: some songs played a behind-the-scenes video or another wrong version</li>
-</ul>
+</ul></details>
 <details><summary>1.7.0<time datetime="2026-12">December 2026</time></summary><ul class="dot">
 <li>Find other people and their public playlists in search, even if you don't spell the name exactly right</li>
 <li>Accounts you already have stay private until you switch on "Let anyone on Crate find me" in Edit profile</li>
