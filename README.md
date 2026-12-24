@@ -10,8 +10,9 @@ A free music app for Windows. No ads of its own, no tracking, and no account nee
 
 ## What it does
 
-- About 36,000 songs ready to play, plus any YouTube or SoundCloud link you paste
+- About 34,000 songs ready to play, plus any YouTube or SoundCloud link you paste
 - Import your playlists and liked songs from Spotify
+- Uses less PC resources than Spotify in our own test
 - Change the colours, layout and font, or pick a ready-made theme
 - Sort playlists into folders and see your listening history and stats
 - Share playlists, and show what you're playing on Discord
